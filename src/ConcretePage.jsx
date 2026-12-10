@@ -15,7 +15,7 @@ const concreteServices = [
   "Concrete Surface Refinishing",
   "Decorative Concrete Surface Coatings",
   "Exterior Concrete Improvements",
-  "Concrete Surface Repair",
+  "Non-Structural Concrete Surface Refinishing",
   "Site Preparation",
   "Walkway Improvements",
   "Patio & Exterior Surface Improvements",
