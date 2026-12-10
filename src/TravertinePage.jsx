@@ -14,8 +14,6 @@ const surfaceServices = [
   "Travertine Installation",
   "Porcelain Tile Installation",
   "Natural Stone Installation",
-  "Travertine Pool Decks",
-  "Travertine Pool Interior Installation",
   "Travertine Patios",
   "Travertine Walkways",
   "Floor & Surface Preparation",
@@ -46,6 +44,10 @@ const areas = [
   "Miami",
 ];
 
+// Pool-interior project block is held out of the page until the licensing scope
+// is confirmed by Palm Beach County / DBPR. Set to true only after approval.
+const SHOW_POOL_PROJECT = false;
+
 export default function TravertinePage() {
   return (
     <main className="min-h-screen bg-[#F3EFE6] text-[#0D1B2A]">
@@ -74,8 +76,8 @@ export default function TravertinePage() {
 
           <p className="mt-10 max-w-3xl text-lg leading-8 text-white/70">
             VELLORI Build Group provides residential tile, travertine, and
-            natural stone installation for interior floors, patios, pool
-            decks, walkways, and outdoor living areas throughout Boca Raton
+            natural stone installation for interior floors, patios,
+            walkways, and outdoor living areas throughout Boca Raton
             and South Florida, with attention to preparation, alignment,
             transitions, and refined finish execution.
           </p>
@@ -110,10 +112,8 @@ export default function TravertinePage() {
             </p>
 
             <p className="mt-6 text-base leading-8 text-[#0D1B2A]/65">
-              We also provide defined-scope travertine installation inside
-              residential pools, including floors, walls, steps, and built-in
-              seating. Material suitability, existing conditions, and the
-              installation scope are reviewed for each project.
+              Material suitability, existing conditions, and the installation
+              scope are reviewed for each project.
             </p>
           </div>
 
@@ -131,6 +131,7 @@ export default function TravertinePage() {
         </div>
       </section>
 
+      {SHOW_POOL_PROJECT && (
       <section aria-labelledby="pool-project-title" className="border-y border-[#0D1B2A]/10 bg-[#EAE4D8] px-6 py-24 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs uppercase tracking-[0.30em] text-[#8A6A32]">Selected Residential Project</p>
@@ -170,6 +171,7 @@ export default function TravertinePage() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="bg-white px-6 py-24 lg:px-10">
         <div className="mx-auto max-w-7xl">
