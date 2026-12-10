@@ -13,12 +13,9 @@ const concreteServices = [
   "Concrete Resurfacing & Overlay Support",
   "Porch & Step Surface Improvements",
   "Concrete Surface Refinishing",
-  "Concrete-Related Project Support",
-  "Formwork & Preparation Support",
-  "Slab & Surface Preparation",
+  "Decorative Concrete Surface Coatings",
   "Exterior Concrete Improvements",
   "Concrete Repair Support",
-  "Demolition & Removal Support",
   "Site Preparation",
   "Walkway Improvements",
   "Patio & Exterior Surface Improvements",
@@ -104,7 +101,7 @@ export default function ConcretePage() {
 
             <p className="mt-8 text-lg leading-8 text-[#0D1B2A]/65">
               Successful concrete-related scopes depend on careful preparation,
-              sequencing, formwork, surface conditions, transitions, and
+              sequencing, surface conditions, transitions, and
               organized field execution. VELLORI supports residential exterior
               projects with attention to detail and the overall finished result.
             </p>
@@ -212,7 +209,7 @@ export default function ConcretePage() {
 
               <p className="mt-4 text-sm leading-7 text-[#0D1B2A]/65">
                 Concrete-related work is approached with attention to
-                sequencing, formwork preparation, adjacent finishes, project
+                sequencing, surface preparation, adjacent finishes, project
                 professionals, and overall site organization.
               </p>
             </article>
