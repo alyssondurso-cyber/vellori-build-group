@@ -12,7 +12,6 @@ import MobileLeadBar from "./MobileLeadBar.jsx";
 const concreteServices = [
   "Concrete Resurfacing & Overlay Support",
   "Porch & Step Surface Improvements",
-  "Concrete Surface Refinishing",
   "Decorative Concrete Surface Coatings",
   "Exterior Concrete Improvements",
   "Non-Structural Concrete Surface Refinishing",
