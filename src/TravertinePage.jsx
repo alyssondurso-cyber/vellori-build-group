@@ -11,11 +11,12 @@ import MobileLeadBar from "./MobileLeadBar.jsx";
 
 const surfaceServices = [
   "Interior & Exterior Tile Installation",
+  "Travertine Paver Installation",
+  "Travertine Patio Installation",
+  "Travertine Walkways",
   "Travertine Installation",
   "Porcelain Tile Installation",
   "Natural Stone Installation",
-  "Travertine Patios",
-  "Travertine Walkways",
   "Floor & Surface Preparation",
   "Leveling & Layout Preparation",
   "Travertine Repair & Replacement",
@@ -71,15 +72,15 @@ export default function TravertinePage() {
           </p>
 
           <h1 className="mt-8 max-w-5xl font-serif text-5xl leading-[1.04] md:text-7xl">
-            Tile, Travertine & Stone Installation in Boca Raton
+            Travertine Paver & Patio Installation in Boca Raton
           </h1>
 
           <p className="mt-10 max-w-3xl text-lg leading-8 text-white/70">
-            VELLORI Build Group provides residential tile, travertine, and
-            natural stone installation for interior floors, patios,
-            walkways, and outdoor living areas throughout Boca Raton
-            and South Florida, with attention to preparation, alignment,
-            transitions, and refined finish execution.
+            VELLORI Build Group provides residential travertine paver, patio,
+            and walkway installation, along with tile and natural stone
+            installation for interior floors and outdoor surfaces, throughout
+            Boca Raton and South Florida, with attention to preparation,
+            alignment, transitions, and refined finish execution.
           </p>
 
           <a
