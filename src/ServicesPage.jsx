@@ -27,15 +27,13 @@ const serviceGroups = [
     title: "Tile, Travertine & Natural Stone",
     href: "/travertine-boca-raton",
     description:
-      "Premium tile, travertine, and natural stone installation for residential floors, outdoor living areas, patios, pool decks, walkways, and exterior environments.",
+      "Premium tile, travertine, and natural stone installation for residential floors, outdoor living areas, patios, walkways, and exterior environments.",
     items: [
       "Travertine Installation",
       "Interior Tile Installation",
-      "Travertine Pool Decks",
       "Exterior Tile Installation",
       "Porcelain Tile",
       "Natural Stone Installation",
-      "Pool Deck Improvements",
       "Grout & Mortar Applications",
       "Thinset Installation",
       "Surface Leveling",
@@ -50,7 +48,6 @@ const serviceGroups = [
     items: [
       "Outdoor Living Spaces",
       "Outdoor Kitchen Execution",
-      "Pool Deck Transformations",
       "Patio Improvements",
       "Exterior Entertainment Areas",
       "Deck Construction",
