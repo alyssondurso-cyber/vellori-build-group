@@ -1,4 +1,11 @@
-const requiredFields = ["firstName", "lastName", "phone", "email", "cityZip", "contactMethod", "propertyType", "requestType", "service", "description", "timeline", "consent"];
+const requiredFields = ["firstName", "phone", "cityZip", "service", "description", "consent"];
+
+// Accepts common U.S. formats: (561) 887-4653, 561-887-4653, 561.887.4653, +1 561 887 4653, 15618874653.
+const isValidUsPhone = (value) => {
+  let digits = String(value || "").replace(/(ext|x).*$/i, "").replace(/\D/g, "");
+  if (digits.length === 11 && digits[0] === "1") digits = digits.slice(1);
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+};
 
 const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[character]));
 
@@ -16,11 +23,13 @@ export default async function handler(request, response) {
   if (fields.website) return response.status(200).json({ ok: true });
   if (requiredFields.some((field) => !String(fields[field] || "").trim())) return response.status(400).json({ error: "Please complete all required fields." });
   if (fields.consent !== "accepted") return response.status(400).json({ error: "Consent is required." });
-  if (!/^\S+@\S+\.\S+$/.test(fields.email)) return response.status(400).json({ error: "Please enter a valid email address." });
+  if (!isValidUsPhone(fields.phone)) return response.status(400).json({ error: "Please enter a valid U.S. phone number with area code." });
+  const customerEmail = String(fields.email || "").trim();
+  if (customerEmail && !/^\S+@\S+\.\S+$/.test(customerEmail)) return response.status(400).json({ error: "Please enter a valid email address." });
   if (!Array.isArray(attachments) || attachments.length > 3) return response.status(400).json({ error: "Please upload up to 3 photos." });
 
   const rows = [
-    ["Name", `${fields.firstName} ${fields.lastName}`], ["Phone", fields.phone], ["Email", fields.email],
+    ["Name", `${fields.firstName} ${fields.lastName || ""}`.trim()], ["Phone", fields.phone], ["Email", customerEmail],
     ["City / ZIP", fields.cityZip], ["Address", fields.address], ["Preferred contact", fields.contactMethod],
     ["Property", fields.propertyType], ["Request", fields.requestType], ["Service", fields.service],
     ["Timeline", fields.timeline], ["Budget", fields.budget || "Not sure yet"], ["Visit date", fields.visitDate],
@@ -34,7 +43,7 @@ export default async function handler(request, response) {
   });
 
   const ownerEmail = await sendEmail({
-    from: "VELLORI Website <projects@forms.velloribuild.com>", to: ["info@velloribuild.com"], reply_to: fields.email,
+    from: "VELLORI Website <projects@forms.velloribuild.com>", to: ["info@velloribuild.com"], ...(customerEmail ? { reply_to: customerEmail } : {}),
     subject: `New ${fields.service} request — ${fields.cityZip}`,
     html: `<div style="font-family:Arial,sans-serif;max-width:720px;margin:auto"><div style="background:#0D1B2A;color:#fff;padding:26px"><div style="color:#C8A96B;letter-spacing:3px;font-size:12px">VELLORI BUILD GROUP</div><h1 style="font-family:Georgia,serif;font-weight:400">New project request</h1></div><table style="width:100%;border-collapse:collapse;background:#F8F5EE">${details}</table></div>`,
     attachments: attachments.map(({ filename, content }) => ({ filename: String(filename).slice(0, 120), content })),
@@ -44,12 +53,13 @@ export default async function handler(request, response) {
     return response.status(502).json({ error: "We could not deliver your request. Please call or email VELLORI." });
   }
 
-  const confirmationEmail = await sendEmail({
-    from: "VELLORI Build Group <projects@forms.velloribuild.com>", to: [fields.email], reply_to: "info@velloribuild.com",
+  // Confirmation is sent only when the customer chose to give an email address.
+  const confirmationEmail = customerEmail ? await sendEmail({
+    from: "VELLORI Build Group <projects@forms.velloribuild.com>", to: [customerEmail], reply_to: "info@velloribuild.com",
     subject: "We received your VELLORI project request",
-    html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#0D1B2A"><div style="background:#0D1B2A;color:#fff;padding:30px"><div style="color:#C8A96B;letter-spacing:3px;font-size:12px">VELLORI BUILD GROUP</div><h1 style="font-family:Georgia,serif;font-weight:400">Thank you, ${escapeHtml(fields.firstName)}.</h1></div><div style="padding:30px;background:#F8F5EE;line-height:1.7"><p>We received your project request and will review the details you shared.</p><p>Our team will contact you through your preferred method: <strong>${escapeHtml(fields.contactMethod)}</strong>.</p><p>For immediate assistance, call <a href="tel:+15618874653">(561) 887-4653</a> or reply to this email.</p><p style="margin-top:28px;color:#75613b">Building Excellence. Creating Legacies.</p></div></div>`,
-  });
-  if (!confirmationEmail.ok) {
+    html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#0D1B2A"><div style="background:#0D1B2A;color:#fff;padding:30px"><div style="color:#C8A96B;letter-spacing:3px;font-size:12px">VELLORI BUILD GROUP</div><h1 style="font-family:Georgia,serif;font-weight:400">Thank you, ${escapeHtml(fields.firstName)}.</h1></div><div style="padding:30px;background:#F8F5EE;line-height:1.7"><p>We received your project request and will review the details you shared.</p><p>${fields.contactMethod ? `Our team will contact you through your preferred method: <strong>${escapeHtml(fields.contactMethod)}</strong>.` : "Our team will contact you using the details you provided."}</p><p>For immediate assistance, call <a href="tel:+15618874653">(561) 887-4653</a> or reply to this email.</p><p style="margin-top:28px;color:#75613b">Building Excellence. Creating Legacies.</p></div></div>`,
+  }) : null;
+  if (confirmationEmail && !confirmationEmail.ok) {
     console.warn(JSON.stringify({ level: "warning", message: "project_request_confirmation_email_failed", requestId, status: confirmationEmail.status }));
   }
   console.log(JSON.stringify({ level: "info", message: "project_request_completed", requestId, durationMs: Date.now() - startedAt }));
