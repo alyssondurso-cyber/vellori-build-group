@@ -10,7 +10,6 @@ const serviceOptions = [
   "Stucco & exterior finishes",
   "EIFS",
   "Travertine, tile & natural stone",
-  "Pool deck",
   "Outdoor living or deck",
   "Concrete-related scope",
   "Selective demolition or surface preparation",

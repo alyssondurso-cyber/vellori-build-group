@@ -11,7 +11,6 @@ const SAND = "#F3EFE6";
 const services = [
   { title: "Luxury Outdoor Living", href: "/outdoor-living-boca-raton" },
   { title: "Tile, Travertine & Stone Installation", href: "/travertine-boca-raton" },
-  { title: "Pool Deck Transformations", href: "/travertine-boca-raton" },
   { title: "Finish Touch-Ups & Minor Surface Corrections", href: "/project-request" },
   { title: "Deck Construction", href: "/outdoor-living-boca-raton" },
   { title: "High-End Exterior Remodeling", href: "/project-request" },
@@ -30,12 +29,6 @@ const projects = [
     tag: "Project Inspiration • Facade • Refined Finish",
     image:
       "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=70&w=900&auto=format&fit=crop",
-  },
-  {
-    title: "Modern Pool Environments",
-    tag: "Project Inspiration • Pool Deck • Stone",
-    image:
-      "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?q=70&w=900&auto=format&fit=crop",
   },
 ];
 
@@ -212,7 +205,7 @@ export default function VelloriWebsite() {
             </div>
             <p className="max-w-md text-sm leading-7 text-white/65">Representative imagery illustrating the types of refined exterior environments VELLORI can help execute. Completed VELLORI projects will be added as photography becomes available.</p>
           </div>
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 lg:grid-cols-2">
             {projects.map((project) => (
               <div key={project.title} className="group overflow-hidden bg-white/5">
                 <div className="h-[340px] overflow-hidden">

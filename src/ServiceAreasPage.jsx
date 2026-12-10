@@ -31,7 +31,7 @@ const services = [
     href: "/stucco-boca-raton",
   },
   {
-    label: "Travertine, tile, stone, and pool-deck improvements",
+    label: "Travertine, tile, and stone improvements",
     href: "/travertine-boca-raton",
   },
   {

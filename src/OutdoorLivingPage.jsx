@@ -14,7 +14,6 @@ const outdoorLivingServices = [
   "Pergola Installation",
   "Outdoor Living Improvements",
   "Patio Improvements",
-  "Pool Deck Improvements",
   "Travertine & Tile Surfaces",
   "Outdoor Kitchen Support",
   "Exterior Finish Improvements",
@@ -74,7 +73,7 @@ export default function OutdoorLivingPage() {
           <p className="mt-10 max-w-3xl text-lg leading-8 text-white/70">
             VELLORI Build Group supports premium deck construction and residential
             outdoor living improvements throughout Boca Raton and South Florida,
-            including wood and composite decks, patios, pool environments, and
+            including wood and composite decks, patios, and
             refined exterior finishes executed around the property's design vision.
           </p>
 
@@ -175,7 +174,7 @@ export default function OutdoorLivingPage() {
                 ],
                 [
                   "Integrated Spaces",
-                  "Deck areas coordinated with patios, pool environments, walkways, seating zones, and exterior finish details.",
+                  "Deck areas coordinated with patios, walkways, seating zones, and exterior finish details.",
                 ],
               ].map(([title, text]) => (
                 <article key={title} className="border-t border-[#8A6A32] pt-6">
