@@ -109,6 +109,7 @@ export default function ProjectRequestPage() {
       const attachments = await Promise.all(photoFiles.map(preparePhoto));
       data.delete("photos");
       const fields = Object.fromEntries(data.entries());
+      if (String(fields.phone || "").replace(/\D/g, "").length < 10) throw new Error("Please enter a phone number with area code.");
       const response = await fetch("/api/project-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -171,23 +172,23 @@ export default function ProjectRequestPage() {
               <p className="text-xs uppercase tracking-[0.30em] text-[#C8A96B]">01 · Contact &amp; Property</p>
               <div className="mt-7 grid gap-5 sm:grid-cols-2">
                 <label className={labelClass}>First name *<input className={inputClass} type="text" name="firstName" required autoComplete="given-name"/></label>
-                <label className={labelClass}>Last name *<input className={inputClass} type="text" name="lastName" required autoComplete="family-name"/></label>
-                <label className={labelClass}>Mobile phone *<input className={inputClass} type="tel" name="phone" required placeholder="(561) 887-4653" autoComplete="tel"/></label>
-                <label className={labelClass}>Email *<input className={inputClass} type="email" name="email" required autoComplete="email"/></label>
+                <label className={labelClass}>Last name (optional)<input className={inputClass} type="text" name="lastName" autoComplete="family-name"/></label>
+                <label className={labelClass}>Mobile phone *<input className={inputClass} type="tel" name="phone" required inputMode="tel" placeholder="(561) 887-4653" autoComplete="tel"/></label>
+                <label className={labelClass}>Email (optional)<input className={inputClass} type="email" name="email" autoComplete="email"/></label>
                 <label className={labelClass}>Project city or ZIP code *<input className={inputClass} type="text" name="cityZip" required autoComplete="postal-code"/></label>
                 <label className={labelClass}>Street address (optional)<input className={inputClass} type="text" name="address" autoComplete="street-address"/></label>
               </div>
-              <fieldset className="mt-6"><legend className={labelClass}>Preferred contact method *</legend><div className="mt-3 flex flex-wrap gap-5 text-sm">{["Text message","Phone call","Email"].map(value=><label key={value} className="flex items-center gap-2"><input type="radio" name="contactMethod" value={value} required className="accent-[#C8A96B]"/>{value}</label>)}</div></fieldset>
-              <fieldset className="mt-6"><legend className={labelClass}>Property type *</legend><div className="mt-3 flex flex-wrap gap-5 text-sm">{["Residential","Commercial"].map(value=><label key={value} className="flex items-center gap-2"><input type="radio" name="propertyType" value={value} required className="accent-[#C8A96B]"/>{value}</label>)}</div></fieldset>
+              <fieldset className="mt-6"><legend className={labelClass}>Preferred contact method (optional)</legend><div className="mt-3 flex flex-wrap gap-5 text-sm">{["Text message","Phone call","Email"].map(value=><label key={value} className="flex items-center gap-2"><input type="radio" name="contactMethod" value={value} className="accent-[#C8A96B]"/>{value}</label>)}</div></fieldset>
+              <fieldset className="mt-6"><legend className={labelClass}>Property type (optional)</legend><div className="mt-3 flex flex-wrap gap-5 text-sm">{["Residential","Commercial"].map(value=><label key={value} className="flex items-center gap-2"><input type="radio" name="propertyType" value={value} className="accent-[#C8A96B]"/>{value}</label>)}</div></fieldset>
             </div>
 
             <div className="border-b border-[#0D1B2A]/10 py-8">
               <p className="text-xs uppercase tracking-[0.30em] text-[#C8A96B]">02 · Project Details</p>
-              <fieldset className="mt-7"><legend className={labelClass}>How would you like us to help? *</legend><div className="mt-3 grid gap-3 sm:grid-cols-3">{["Send photos for a preliminary estimate","Request an on-site visit","Request a callback"].map(value=><label key={value} className="flex items-start gap-3 border border-[#0D1B2A]/10 p-4 text-sm leading-6"><input type="radio" name="requestType" value={value} required className="mt-1 accent-[#C8A96B]"/>{value}</label>)}</div></fieldset>
+              <fieldset className="mt-7"><legend className={labelClass}>How would you like us to help? (optional)</legend><div className="mt-3 grid gap-3 sm:grid-cols-3">{["Send photos for a preliminary estimate","Request an on-site visit","Request a callback"].map(value=><label key={value} className="flex items-start gap-3 border border-[#0D1B2A]/10 p-4 text-sm leading-6"><input type="radio" name="requestType" value={value} className="mt-1 accent-[#C8A96B]"/>{value}</label>)}</div></fieldset>
               <label className={`${labelClass} mt-7 block`}>Primary service needed *<select className={inputClass} name="service" required defaultValue={requestedService}><option value="" disabled>Select a service</option>{serviceOptions.map(value=><option key={value} value={value}>{value}</option>)}</select></label>
               <label className={`${labelClass} mt-7 block`}>Project description *<textarea className={`${inputClass} min-h-36 resize-y`} name="description" required/></label>
               <div className="mt-7 grid gap-5 sm:grid-cols-2">
-                <label className={labelClass}>Estimated timeline *<select className={inputClass} name="timeline" required defaultValue=""><option value="" disabled>Select timeline</option>{["ASAP","1–4 weeks","1–3 months","3+ months","Planning only"].map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+                <label className={labelClass}>Estimated timeline (optional)<select className={inputClass} name="timeline" defaultValue=""><option value="" disabled>Select timeline</option>{["ASAP","1–4 weeks","1–3 months","3+ months","Planning only"].map(value=><option key={value} value={value}>{value}</option>)}</select></label>
                 <label className={labelClass}>Budget range<select className={inputClass} name="budget" defaultValue=""><option value="">Not sure yet</option>{["Under $10,000","$10,000–$25,000","$25,000–$50,000","$50,000–$100,000","$100,000+"].map(value=><option key={value} value={value}>{value}</option>)}</select></label>
               </div>
               <label className={`${labelClass} mt-7 block`}>Upload up to 3 project photos<input className={`${inputClass} file:mr-4 file:border-0 file:bg-[#0D1B2A] file:px-4 file:py-2 file:text-xs file:uppercase file:tracking-[0.12em] file:text-white`} type="file" name="photos" multiple accept="image/jpeg,image/png,image/webp"/></label>
