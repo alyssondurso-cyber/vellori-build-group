@@ -1,5 +1,12 @@
 const requiredFields = ["firstName", "phone", "cityZip", "service", "description", "consent"];
 
+// Accepts common U.S. formats: (561) 887-4653, 561-887-4653, 561.887.4653, +1 561 887 4653, 15618874653.
+const isValidUsPhone = (value) => {
+  let digits = String(value || "").replace(/(ext|x).*$/i, "").replace(/\D/g, "");
+  if (digits.length === 11 && digits[0] === "1") digits = digits.slice(1);
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+};
+
 const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[character]));
 
 export default async function handler(request, response) {
@@ -16,7 +23,7 @@ export default async function handler(request, response) {
   if (fields.website) return response.status(200).json({ ok: true });
   if (requiredFields.some((field) => !String(fields[field] || "").trim())) return response.status(400).json({ error: "Please complete all required fields." });
   if (fields.consent !== "accepted") return response.status(400).json({ error: "Consent is required." });
-  if (String(fields.phone).replace(/\D/g, "").length < 10) return response.status(400).json({ error: "Please enter a phone number with area code." });
+  if (!isValidUsPhone(fields.phone)) return response.status(400).json({ error: "Please enter a valid U.S. phone number with area code." });
   const customerEmail = String(fields.email || "").trim();
   if (customerEmail && !/^\S+@\S+\.\S+$/.test(customerEmail)) return response.status(400).json({ error: "Please enter a valid email address." });
   if (!Array.isArray(attachments) || attachments.length > 3) return response.status(400).json({ error: "Please upload up to 3 photos." });

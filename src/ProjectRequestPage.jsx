@@ -17,6 +17,13 @@ const serviceOptions = [
   "Drywall or finish support",
 ];
 
+// Accepts common U.S. formats: (561) 887-4653, 561-887-4653, 561.887.4653, +1 561 887 4653, 15618874653.
+function isValidUsPhone(value) {
+  let digits = String(value || "").replace(/(ext|x).*$/i, "").replace(/\D/g, "");
+  if (digits.length === 11 && digits[0] === "1") digits = digits.slice(1);
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+}
+
 async function preparePhoto(file) {
   if (!file.type.startsWith("image/")) throw new Error("Please upload image files only.");
   const bitmap = await createImageBitmap(file);
@@ -109,7 +116,7 @@ export default function ProjectRequestPage() {
       const attachments = await Promise.all(photoFiles.map(preparePhoto));
       data.delete("photos");
       const fields = Object.fromEntries(data.entries());
-      if (String(fields.phone || "").replace(/\D/g, "").length < 10) throw new Error("Please enter a phone number with area code.");
+      if (!isValidUsPhone(fields.phone)) throw new Error("Please enter a valid U.S. phone number with area code.");
       const response = await fetch("/api/project-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
