@@ -73,7 +73,7 @@ const serviceGroups = [
       "Preparation and execution support for concrete-related residential scopes, exterior surfaces, and renovation projects.",
     items: [
       "Concrete Work Support",
-      "Non-Structural Concrete Surface Refinishing",
+      "Concrete Surface Refinishing",
       "Concrete Surface Preparation",
       "Concrete Removal Support",
       "Surface Leveling",

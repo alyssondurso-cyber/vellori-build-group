@@ -14,7 +14,7 @@ const concreteServices = [
   "Porch & Step Surface Improvements",
   "Decorative Concrete Surface Coatings",
   "Exterior Concrete Improvements",
-  "Non-Structural Concrete Surface Refinishing",
+  "Concrete Surface Refinishing",
   "Site Preparation",
   "Walkway Improvements",
   "Patio & Exterior Surface Improvements",
@@ -117,6 +117,9 @@ export default function ConcretePage() {
               </div>
             ))}
           </div>
+          <p className="mt-8 max-w-3xl text-sm leading-7 text-[#0D1B2A]/60">
+            Our concrete scope is limited to non-structural surface work on existing patios, porches, steps and walkways. Structural forming, pouring, footings and structural repair are not part of our services.
+          </p>
         </div>
       </section>
 
