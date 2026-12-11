@@ -8,19 +8,14 @@ const serviceGroups = [
     title: "Stucco & Exterior Finishes",
     href: "/stucco-boca-raton",
     description:
-      "Refined exterior finish solutions for residential properties, including stucco application, repairs, patching, surface preparation, lath-related preparation, smooth finishes, textured finishes, and exterior wall restoration.",
+      "Refined exterior finish solutions for residential properties, including stucco repairs, patching, surface preparation, and smooth, textured, and Spanish texture finish information.",
     items: [
-  "Stucco Installation",
   "Stucco Repair & Patching",
   "Exterior Stucco",
-  "EIFS Installation & Exterior Finish Systems",
   "Smooth Stucco Finish",
   "Textured Stucco Finish",
   "Spanish Texture Stucco Finish",
-  "Exterior Wall Restoration",
   "Surface Preparation",
-  "Lath Preparation",
-  "Scratch, Brown & Finish Coat Applications",
 ],
   },
   {

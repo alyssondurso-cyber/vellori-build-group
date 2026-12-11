@@ -10,19 +10,12 @@ import VelloriLogo from "./VelloriLogo.jsx";
 import MobileLeadBar from "./MobileLeadBar.jsx";
 
 const stuccoServices = [
-  "Stucco Installation",
   "Stucco Repair & Patching",
   "Exterior Stucco",
-  "EIFS Installation & Exterior Finish Systems",
   "Smooth Stucco Finish",
   "Textured Stucco Finish",
   "Spanish Texture Stucco Finish",
-  "Exterior Wall Restoration",
   "Surface Preparation",
-  "Lath Preparation",
-  "Scratch Coat Applications",
-  "Brown Coat Applications",
-  "Finish Coat Applications",
   "Exterior Finish Repairs",
 ];
 
@@ -73,8 +66,8 @@ export default function StuccoPage() {
           </h1>
 
           <p className="mt-10 max-w-3xl text-lg leading-8 text-white/70">
-            VELLORI Build Group provides organized stucco and exterior finish
-            execution for residential properties throughout Boca Raton and
+            VELLORI Build Group focuses on stucco finishes and exterior surface
+            care for residential properties throughout Boca Raton and
             South Florida, with attention to surface preparation, clean
             workmanship, refined finishes, and lasting exterior appearance.
           </p>
@@ -153,18 +146,17 @@ export default function StuccoPage() {
             <article className="border-t border-[#C8A96B] pt-7">
               <h3 className="font-serif text-2xl">Preparation</h3>
               <p className="mt-4 text-sm leading-7 text-[#0D1B2A]/65">
-                Existing surfaces are evaluated and prepared for the
-                appropriate repair, coating, lath-related preparation, or
-                finish application required by the project scope.
+                Existing surfaces are evaluated for cracks, moisture, and
+                finish condition before any repair approach is defined.
               </p>
             </article>
 
             <article className="border-t border-[#C8A96B] pt-7">
               <h3 className="font-serif text-2xl">Application</h3>
               <p className="mt-4 text-sm leading-7 text-[#0D1B2A]/65">
-                Stucco applications may include scratch, brown, repair, and
-                finish coat work depending on the existing conditions and
-                project requirements.
+                Repairs are matched to the surrounding wall for texture and
+                color. Larger scopes depend on the condition of the wall and
+                on applicable licensing requirements.
               </p>
             </article>
 
@@ -195,15 +187,21 @@ export default function StuccoPage() {
 
       <div className="space-y-6 text-lg leading-8 text-[#0D1B2A]/65">
         <p>
-          VELLORI supports EIFS installation and exterior finish systems for
-          residential improvement projects, including preparation, reinforced
-          base layers, finish applications, and organized project execution.
+          EIFS (exterior insulation and finish systems) are multi-layer wall
+          finishes made of insulation board, a reinforced base coat, and a
+          textured finish coat. Homeowners comparing EIFS and traditional
+          stucco in Boca Raton should understand how the layers work, how
+          moisture is managed, and that installation is performed by
+          appropriately certified contractors.
         </p>
 
         <p>
-          We also work with smooth, textured, and Spanish texture stucco
-          finishes, helping create refined exterior surfaces with careful
-          preparation and attention to detail.
+          Stucco installation, meaning the new application of scratch, brown,
+          and finish coats over lath or a substrate, is a regulated plastering
+          trade in Palm Beach County and is performed by certified plastering
+          contractors. Smooth, textured, and Spanish texture finishes are
+          described here so homeowners can recognize them and understand their
+          maintenance.
         </p>
       </div>
     </div>
