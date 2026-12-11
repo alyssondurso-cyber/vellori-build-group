@@ -72,7 +72,7 @@ export default function TravertinePage() {
           </p>
 
           <h1 className="mt-8 max-w-5xl font-serif text-5xl leading-[1.04] md:text-7xl">
-            Travertine Paver & Patio Installation in Boca Raton
+            Travertine, Paver & Tile Installation in Boca Raton
           </h1>
 
           <p className="mt-10 max-w-3xl text-lg leading-8 text-white/70">
