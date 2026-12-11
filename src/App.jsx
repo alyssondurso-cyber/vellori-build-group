@@ -10,7 +10,7 @@ const SAND = "#F3EFE6";
 
 const services = [
   { title: "Luxury Outdoor Living", href: "/outdoor-living-boca-raton" },
-  { title: "Tile, Travertine & Stone Installation", href: "/travertine-boca-raton" },
+  { title: "Tile, Travertine, Paver & Stone Installation", href: "/travertine-boca-raton" },
   { title: "Finish Touch-Ups & Minor Surface Corrections", href: "/project-request" },
   { title: "Deck Construction", href: "/outdoor-living-boca-raton" },
   { title: "High-End Exterior Remodeling", href: "/project-request" },
@@ -176,7 +176,7 @@ export default function VelloriWebsite() {
     href="/travertine-boca-raton"
     className="transition hover:text-[#C8A96B]"
   >
-    Travertine & Tile Installation
+    Travertine, Paver & Tile Installation
   </a>
 
   <a
@@ -190,7 +190,7 @@ export default function VelloriWebsite() {
     href="/concrete-boca-raton"
     className="transition hover:text-[#C8A96B]"
   >
-    Concrete Project Support
+    Concrete Resurfacing & Overlays
   </a>
 </div>
         </div>
